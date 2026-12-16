@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: skipmaster
+      POSTGRES_USER: skipmaster
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - skipmaster-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skipmaster -d skipmaster"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  skipmaster-data:

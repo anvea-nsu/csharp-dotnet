@@ -1,0 +1,105 @@
+name: skipmaster-http
+
+x-api: &api
+  healthcheck:
+    test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/8080"]
+    interval: 2s
+    timeout: 2s
+    retries: 30
+
+x-teacher: &teacher
+  <<: *api
+  build:
+    context: .
+    dockerfile: Dockerfile.http
+    args:
+      PROJECT: SkipMaster.TeacherApi
+  command: ["SkipMaster.TeacherApi.dll"]
+  depends_on:
+    history:
+      condition: service_healthy
+
+x-teacher-env: &teacher-env
+  ASPNETCORE_URLS: http://+:8080
+  Logging__LogLevel__Default: Warning
+  HistoryUrl: http://history:8080
+  Seed: ${SEED:-42}
+
+services:
+  history:
+    <<: *api
+    build:
+      context: .
+      dockerfile: Dockerfile.http
+      args:
+        PROJECT: SkipMaster.HistoryApi
+    command: ["SkipMaster.HistoryApi.dll"]
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      Logging__LogLevel__Default: Warning
+    ports:
+      - "127.0.0.1:5210:8080"
+
+  calculus:
+    <<: *teacher
+    environment:
+      <<: *teacher-env
+      Subject: Calculus
+
+  linearalgebra:
+    <<: *teacher
+    environment:
+      <<: *teacher-env
+      Subject: LinearAlgebra
+
+  discretemath:
+    <<: *teacher
+    environment:
+      <<: *teacher-env
+      Subject: DiscreteMath
+
+  programming:
+    <<: *teacher
+    environment:
+      <<: *teacher-env
+      Subject: Programming
+
+  physics:
+    <<: *teacher
+    environment:
+      <<: *teacher-env
+      Subject: Physics
+
+  english:
+    <<: *teacher
+    environment:
+      <<: *teacher-env
+      Subject: English
+
+  student:
+    build:
+      context: .
+      dockerfile: Dockerfile.http
+      args:
+        PROJECT: SkipMaster.ConsoleApp
+    command: ["skipmaster.dll", "--http", "--trace", "--strategy", "${STRATEGY:-inference}"]
+    environment:
+      TeacherUrls__Calculus: http://calculus:8080
+      TeacherUrls__LinearAlgebra: http://linearalgebra:8080
+      TeacherUrls__DiscreteMath: http://discretemath:8080
+      TeacherUrls__Programming: http://programming:8080
+      TeacherUrls__Physics: http://physics:8080
+      TeacherUrls__English: http://english:8080
+    depends_on:
+      calculus:
+        condition: service_healthy
+      linearalgebra:
+        condition: service_healthy
+      discretemath:
+        condition: service_healthy
+      programming:
+        condition: service_healthy
+      physics:
+        condition: service_healthy
+      english:
+        condition: service_healthy

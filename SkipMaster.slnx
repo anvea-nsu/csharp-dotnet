@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkipMaster.Messaging/SkipMaster.Messaging.csproj" />
+    <Project Path="src/SkipMaster.HistoryApi/SkipMaster.HistoryApi.csproj" />
+    <Project Path="src/SkipMaster.TeacherApi/SkipMaster.TeacherApi.csproj" />
+    <Project Path="src/SkipMaster.Persistence/SkipMaster.Persistence.csproj" />
+    <Project Path="src/SkipMaster.ContestApi/SkipMaster.ContestApi.csproj" />
+    <Project Path="src/SkipMaster.Simulation/SkipMaster.Simulation.csproj" />
+    <Project Path="src/SkipMaster.Strategies/SkipMaster.Strategies.csproj" />
+    <Project Path="src/SkipMaster.ConsoleApp/SkipMaster.ConsoleApp.csproj" />
+    <Project Path="src/SkipMaster.Worker/SkipMaster.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkipMaster.Queue.Tests/SkipMaster.Queue.Tests.csproj" />
+    <Project Path="tests/SkipMaster.Http.Tests/SkipMaster.Http.Tests.csproj" />
+    <Project Path="tests/SkipMaster.Persistence.Tests/SkipMaster.Persistence.Tests.csproj" />
+    <Project Path="tests/SkipMaster.Simulation.Tests/SkipMaster.Simulation.Tests.csproj" />
+  </Folder>
+  <Folder Name="/contest/">
+    <Project Path="contest/SkipMaster.ContestSubmission/SkipMaster.ContestSubmission.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+  </Folder>
+</Solution>

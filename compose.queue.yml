@@ -1,0 +1,36 @@
+name: skipmaster-queue
+
+x-queue-env: &queue-env
+  RabbitMqUri: amqp://skipmaster:skipmaster@rabbitmq:5672
+
+services:
+  rabbitmq:
+    image: ${RABBITMQ_IMAGE:-rabbitmq:4-alpine}
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: skipmaster
+      RABBITMQ_DEFAULT_PASS: skipmaster
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  history:
+    environment: *queue-env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  calculus:
+    environment: *queue-env
+  linearalgebra:
+    environment: *queue-env
+  discretemath:
+    environment: *queue-env
+  programming:
+    environment: *queue-env
+  physics:
+    environment: *queue-env
+  english:
+    environment: *queue-env
